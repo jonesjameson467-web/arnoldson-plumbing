@@ -1,28 +1,44 @@
 # Arnoldson Plumbing
 
-Public plumbing service and supply inquiry website for Middle Tennessee.
+[Middle Tennessee plumbing services](https://arnoldson-plumbing.late-silence-2482.workers.dev/) · **(518) 318-2979** · [Email the business](mailto:Arnoldsonplumbing@gmail.com)
 
-- Live: https://arnoldson-plumbing.late-silence-2482.workers.dev/
-- Phone: +1 (518) 318-2979
-- Business email: Arnoldsonplumbing@gmail.com
+A homeowner with a leaking sink can leave a voicemail or describe the problem online. A customer looking for a particular fitting can ask about sourcing and delivery. Both start with a conversation about the job, the location and what is available nearby.
 
-## Deployment
+![Illustrative plumbing photograph](plumbing.jpg)
 
-Cloudflare Workers deploys from GitHub with `npx wrangler deploy`; no frontend build required. The checked-in Wrangler configuration serves static assets and routes `/api/inquiry` to a Worker. Its SQLite Durable Object enforces one submission per network IP every 15 seconds. A shared IP shares the cooldown. The website also shows a countdown.
+## From inquiry to follow-up
 
-The Worker validates requests and forwards them to the existing Formspree form. The destination can be overridden with the Worker secret `FORMSPREE_ENDPOINT`. The old public Formspree URL remains directly reachable; to prevent bypass, rotate it and disable the old form after testing the replacement. Formspree's own spam controls still apply.
+The site covers leaks and pipe repairs, clogged drains, toilets, faucets, fixtures, water heaters and plumbing supplies. Delivery depends on finding a supplier in the customer’s area.
 
-## Accounts and reviews
+Customers can request a callback without registering. The form asks for a name, phone number, locality, service category and description. Email and street address are optional. Submitting the form does not reserve an appointment or authorize a charge.
 
-Firebase project `arnoldson-plumbing-964f2` uses email/password and Google sign-in; email verification is required to read private history, edit contact settings and post reviews. The published Firestore rules control access. Never store private service account credentials in this public repository.
+### The customer account
 
-Customers can retain full submitted requests, view status and business replies, save contact details, and create or edit their own rating and review. Guests can opt into saving recent activity. Call link openings are not proof of completed calls. Guest request details remain in page memory until saved or dismissed. Guest call-link activity is session-scoped.
+After sending a request, a visitor can create an account or sign in to keep a copy. Verified customers can review recent requests, read the business’s latest reply and save contact details for future visits. A telephone link opening appears as an attempt. The website cannot tell whether a call connected.
 
-Business dashboard access requires verified Google sign-in with Arnoldsonplumbing@gmail.com. Administrators can update statuses, post in-account replies, and hide or restore reviews. Replies are not automatically emailed; Formspree delivers the initial inquiry. Public reviews have a limited display filter; raw public review documents are stored by Firebase, and the filter is not a comprehensive moderation system.
+### The business dashboard
 
-## Search visibility
+The designated Google business account can review saved inquiries, update their status and leave a reply in the customer’s account. Guest inquiries without saved accounts stay in Formspree. In-app replies are separate from email notifications.
 
-The homepage has a descriptive title, meta description, canonical URL, Open Graph tags, organization structured data, robots.txt and XML sitemap. Submit the sitemap in Google Search Console after verifying the property. Update all canonical URLs and sitemap entries if moving to a custom domain.
+### Reviews
+
+Verified accounts can publish one review and revise its wording or star rating. A display filter masks common inappropriate terms. The business can hide or restore a review. Honest criticism is welcome. Account verification alone does not establish that a job was completed.
+
+## How information moves
+
+| Component | Role |
+| --- | --- |
+| Cloudflare Workers | Serves the website and validates online inquiries |
+| Durable Objects | Enforces a 15-second interval per connecting IP on the website form |
+| Formspree | Screens submissions and routes inquiry notifications to the business inbox |
+| Firebase Authentication | Supports email and Google sign-in and email verification |
+| Cloud Firestore | Stores saved activity, contact settings, replies and reviews |
+
+The form and account history are separate records. A request can reach Formspree even if saving the account copy fails. Spam filtering may divert submissions, and the website cooldown only covers submissions through its own endpoint. A previous deployment test reached Formspree’s spam folder.
+
+## Customer information
+
+[Privacy Policy](https://arnoldson-plumbing.late-silence-2482.workers.dev/privacy.html) · [Terms of Service](https://arnoldson-plumbing.late-silence-2482.workers.dev/terms-of-service.html) · [Terms of Use](https://arnoldson-plumbing.late-silence-2482.workers.dev/terms-of-use.html) · [Website directory](https://arnoldson-plumbing.late-silence-2482.workers.dev/sitemap.html)
 
 ## Photography
 
