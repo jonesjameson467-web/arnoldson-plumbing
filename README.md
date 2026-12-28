@@ -1,13 +1,13 @@
 # Arnoldson Plumbing
 
-A responsive, static landing page for a voicemail-based plumbing supply and service inquiry business.
+A responsive static website for voicemail-based plumbing supply and service inquiries.
 
-## Run locally
+## Site files
+- `index.html`
+- `styles.css`
+- `plumbing.jpg` — illustrative real stock photograph by Anıl Karakaya, [Pexels](https://www.pexels.com/photo/plumber-installs-pipe-fittings-6419128/), provided under the [Pexels license](https://www.pexels.com/license/). Optimized for web delivery.
 
-Open `index.html` in a browser or run `python3 -m http.server 8000` from this directory and visit http://localhost:8000.
+## Running and deploying
+Open `index.html` in a browser, or run `python3 -m http.server 8000` from the repository root. Cloudflare Workers static assets or Pages may serve the files directly from the repository root. No build step is required.
 
-All phone buttons use `tel:+19312197488`. The site does not record voicemails, process orders, collect information, or perform supplier lookups itself; these functions are handled separately by the business.
-
-## Deployment
-
-Upload the two site files (`index.html` and `styles.css`) to a static website host. On GitHub Pages, choose the main branch's root as the publishing source. Only enable public hosting once the business details and phone number are confirmed.
+The website's phone links use `tel:+19312197488`. The caller leaves a voicemail, and the business handles callbacks and local supplier inquiries separately.
