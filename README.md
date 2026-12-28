@@ -32,3 +32,11 @@ Illustrative, licensed stock photos from Pexels, not photographs of Arnoldson Pl
 - Supplies: [Nic Wood](https://www.pexels.com/photo/copper-pluming-fitting-28169591/)
 
 [Pexels license](https://www.pexels.com/license/).
+
+## Customer accounts
+
+Firebase Authentication uses the project `arnoldson-plumbing-964f2` and the Email/Password and Google providers. The public Firebase web SDK configuration is in `account.js`. Firestore security rules must restrict each user's request history to their own UID, require verified email for reads, and allow only creation of `serviceType` and server timestamp records. Never add a service account private key or server credential to this public repository.
+
+The website continues to send inquiries through Formspree. A guest can optionally create or sign in to an account after a successful submission; the service category is held in page memory until saved or dismissed. Signed-in requests save a minimal history record, not the original message, contact details, or a verified job status.
+
+Accounts are optional; an unavailable account SDK does not prevent the existing Formspree inquiry flow.

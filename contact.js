@@ -14,13 +14,16 @@ if (/^[a-z0-9]{6,32}$/i.test(FORM_ID) && form) {
     status.dataset.state = '';
     status.textContent = 'Sending your message…';
     try {
+      const payload = new FormData(form);
       const response = await fetch(form.action, {
-        method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }
+        method: 'POST', body: payload, headers: { Accept: 'application/json' }
       });
       if (!response.ok) throw new Error('Submission failed');
       form.reset();
       status.dataset.state = 'success';
       status.textContent = 'Your message was sent. Thank you! We will contact you about your inquiry.';
+      // Only the category is shared with the optional customer account.
+      document.dispatchEvent(new CustomEvent('plumbing-request-sent', { detail: { serviceType: String(payload.get('service') || '') } }));
     } catch {
       status.dataset.state = 'error';
       status.textContent = 'Your message could not be sent. Please try again or call (931) 219-7488.';
