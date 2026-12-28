@@ -5,14 +5,25 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/inquiry"]
+    "run_worker_first": [
+      "/api/inquiry",
+      "/googledd0b18af6bf0b305.html"
+    ]
   },
   "durable_objects": {
     "bindings": [
-      {"name": "INQUIRY_LIMITER", "class_name": "InquiryLimiter"}
+      {
+        "name": "INQUIRY_LIMITER",
+        "class_name": "InquiryLimiter"
+      }
     ]
   },
   "migrations": [
-    {"tag": "v1", "new_sqlite_classes": ["InquiryLimiter"]}
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "InquiryLimiter"
+      ]
+    }
   ]
 }

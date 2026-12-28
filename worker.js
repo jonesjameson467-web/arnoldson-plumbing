@@ -26,6 +26,11 @@ export class InquiryLimiter {
 export default {
   async fetch(request,env){
     const url=new URL(request.url);
+    // Keep Google's required .html verification URL accessible without a redirect.
+    if(url.pathname==='/googledd0b18af6bf0b305.html' && (request.method==='GET'||request.method==='HEAD')){
+      const asset=new URL(request.url);asset.pathname='/googledd0b18af6bf0b305';
+      return env.ASSETS.fetch(new Request(asset,request));
+    }
     if(url.pathname!=='/api/inquiry')return env.ASSETS.fetch(request);
     if(request.method!=='POST')return json({error:'Method not allowed'},405,{'Allow':'POST'});
     const origin=request.headers.get('Origin');
