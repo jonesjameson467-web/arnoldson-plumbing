@@ -1,0 +1,18 @@
+{
+  "name": "arnoldson-plumbing",
+  "compatibility_date": "2026-12-28",
+  "main": "worker.js",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/inquiry"]
+  },
+  "durable_objects": {
+    "bindings": [
+      {"name": "INQUIRY_LIMITER", "class_name": "InquiryLimiter"}
+    ]
+  },
+  "migrations": [
+    {"tag": "v1", "new_sqlite_classes": ["InquiryLimiter"]}
+  ]
+}

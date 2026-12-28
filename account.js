@@ -6,7 +6,7 @@ import {
   signOut, reload
 } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
 import {
-  getFirestore, collection, doc, setDoc, getDocs, getDoc, query, orderBy, limit, serverTimestamp
+  getFirestore, collection, doc, setDoc, getDocs, getDoc, deleteDoc, query, orderBy, limit, serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
 
 const app = initializeApp({
@@ -30,6 +30,10 @@ const knownServices = new Set([...document.querySelectorAll('#contact-form selec
 let mode = 'signin';
 let busy = false;
 let pending = [];
+const callKey='arnoldson-call-attempt';
+try { const call=JSON.parse(sessionStorage.getItem(callKey)||'null'); if(call && Date.now()-call.time<86400000 && typeof call.id==='string') pending.push(call); } catch {}
+let activeSave=false, settingsRun=0;
+const blankRecord=(kind,serviceType)=>({kind,serviceType,name:'',phone:'',email:'',location:'',address:'',message:''});
 let historyRun = 0;
 let currentUid = null;
 
@@ -50,7 +54,7 @@ function setMode(next) {
   const create = mode === 'create';
   byId('account-title').textContent = create ? 'Create an account' : 'Sign in';
   byId('account-intro').textContent = pending.length
-    ? 'Save your recent plumbing request in your private account history.'
+    ? 'Save your recent plumbing requests or call-link activity in your private account history.'
     : create ? 'Create an account to keep track of future plumbing requests.' : 'Sign in to see your private request history.';
   byId('account-password').autocomplete = create ? 'new-password' : 'current-password';
   byId('account-password').minLength = create ? 8 : 0;
@@ -63,7 +67,10 @@ function setMode(next) {
 function openAccount(next='signin') {
   tell();
   if (!user()) setMode(next);
-  if (!dialog.open) dialog.showModal();
+  document.querySelector('main').hidden=true;
+  dialog.hidden=false;
+  window.history.replaceState(null,'','#account');
+  window.scrollTo(0,0);
   renderAccount(user());
 }
 function renderAccount(u) {
@@ -74,6 +81,7 @@ function renderAccount(u) {
   if (!u) {
     historyRun++;
     history.replaceChildren();
+    byId('settings-form').reset(); settingsRun++;
     currentUid = null;
     byId('account-identity').textContent = '';
     setMode(mode);
@@ -89,7 +97,8 @@ function renderAccount(u) {
   byId('verify-panel').hidden = u.emailVerified;
   byId('history-panel').hidden = !u.emailVerified;
   byId('save-pending').hidden = pending.length === 0;
-  if (dialog.open && u.emailVerified) loadHistory(u);
+  byId('settings-panel').hidden=!u.emailVerified;
+  if (!dialog.hidden && u.emailVerified) { loadHistory(u); loadSettings(u); }
 }
 function formatError(error) {
   const code = error?.code || '';
@@ -132,7 +141,16 @@ async function loadHistory(u) {
     const items = result.docs.map(snapshot => {
       const value = snapshot.data();
       const date = value.submittedAt?.toDate?.();
-      return listItem(String(value.serviceType || 'Plumbing request'), date ? date.toLocaleString() : 'Date unavailable');
+      const li=listItem(String(value.kind==='call'?'Call link opened':value.serviceType||'Plumbing request'),date?date.toLocaleString():'Date unavailable');
+      const state=document.createElement('span');state.className='request-state';state.textContent=value.kind==='call'?'Call attempted (link opened)':value.status||'Submitted';li.append(state);
+      if(value.kind!=='call'){
+        const details=document.createElement('details'), summary=document.createElement('summary');summary.textContent='View request details';details.append(summary);
+        for(const [key,label] of Object.entries({name:'Name',phone:'Phone',email:'Email',location:'City or ZIP',address:'Service address',message:'Your message'})){
+          if(!value[key])continue;const row=document.createElement('p');const title=document.createElement('strong');title.textContent=label+': ';row.append(title,document.createTextNode(value[key]));details.append(row);
+        } li.append(details);
+      }
+      if(value.reply){const reply=document.createElement('div');reply.className='request-reply';const title=document.createElement('strong');title.textContent='Reply from Arnoldson Plumbing';const body=document.createElement('p');body.textContent=value.reply;reply.append(title,body);li.append(reply);}
+      return li;
     });
     history.replaceChildren(...(items.length ? items : [listItem('No saved requests yet.')]));
   } catch {
@@ -140,14 +158,16 @@ async function loadHistory(u) {
   }
 }
 async function savePending(u) {
-  if (!u || user()?.uid !== u.uid || !pending.length) return;
+  if (!u || user()?.uid !== u.uid || !pending.length || activeSave) return;
+  activeSave=true;
+  try {
   const records = [...pending];
   for (const item of records) {
     if (user()?.uid !== u.uid) break;
     // Prevent the same inquiry from creating additional records on retry.
     const ref = doc(db,'users',u.uid,'requests',item.id);
     try {
-      await setDoc(ref,{serviceType:item.serviceType,submittedAt:serverTimestamp()});
+      const {id,time,...fields}=item; await setDoc(ref,{...fields,status:'Submitted',submittedAt:serverTimestamp()});
     } catch (error) {
       // A previous write may have succeeded even if its acknowledgment was lost.
       if (!u.emailVerified) throw error;
@@ -155,10 +175,12 @@ async function savePending(u) {
       if (!existing.exists()) throw error;
     }
     pending = pending.filter(record => record.id !== item.id);
+    if(item.kind==='call') {try{sessionStorage.removeItem(callKey);}catch{}}
   }
   offer.hidden = true;
   renderAccount(u);
-  tell('Your request was saved to your account.', 'success');
+  tell('Your activity was saved to your account.', 'success');
+  } finally { activeSave=false; }
 }
 async function trySaveAfterAuth(u) {
   if (!pending.length) return;
@@ -166,11 +188,17 @@ async function trySaveAfterAuth(u) {
   catch { tell('You are signed in, but your request history could not be saved. Your original inquiry was sent. Use Save request to try again.', 'error'); }
 }
 byId('account-open').addEventListener('click', () => openAccount());
-byId('account-close').addEventListener('click', () => dialog.close());
-dialog.addEventListener('close', () => { byId('account-password').value = ''; });
+function closeAccount(hash=''){
+  dialog.hidden=true; document.querySelector('main').hidden=false;byId('account-password').value='';
+  window.history.replaceState(null,'',hash||window.location.pathname+window.location.search);
+}
+byId('account-close').addEventListener('click',()=>closeAccount());
+document.querySelectorAll('.site-nav a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(!dialog.hidden)closeAccount(a.hash);}));
+byId('admin-open').addEventListener('click',()=>{if(!dialog.hidden)closeAccount();});
+window.addEventListener('hashchange',()=>{if(location.hash==='#account'&&dialog.hidden)openAccount();else if(location.hash!=='#account'&&!dialog.hidden)closeAccount(location.hash);});
 byId('offer-create').addEventListener('click',()=>openAccount('create'));
 byId('offer-signin').addEventListener('click',()=>openAccount('signin'));
-byId('offer-dismiss').addEventListener('click',()=>{offer.hidden=true; pending=[];});
+byId('offer-dismiss').addEventListener('click',()=>{offer.hidden=true; pending=[];try{sessionStorage.removeItem(callKey)}catch{}});
 byId('auth-switch').addEventListener('click',()=>{tell(); setMode(mode==='create'?'signin':'create');});
 accountForm.addEventListener('submit',event=>{
   event.preventDefault();
@@ -223,12 +251,13 @@ byId('verify-refresh').addEventListener('click',()=>run(async()=>{
 byId('save-request').addEventListener('click',()=>run(async()=>{await savePending(user());}));
 byId('history-refresh').addEventListener('click',()=>run(async()=>{await loadHistory(user());}));
 byId('new-request').addEventListener('click',()=>{
-  dialog.close();
+  closeAccount('#request');
   byId('request').scrollIntoView({behavior:'smooth'});
   byId('contact-form').querySelector('input').focus({preventScroll:true});
 });
 byId('account-signout').addEventListener('click',()=>run(async()=>{
-  pending=[]; offer.hidden=true; history.replaceChildren(); historyRun++;
+  pending=[]; try{sessionStorage.removeItem(callKey)}catch{} offer.hidden=true; history.replaceChildren(); historyRun++;
+  byId("contact-form").reset(); settingsForm.reset();
   await signOut(auth);
   tell('Signed out.', 'success');
   setMode('signin');
@@ -236,7 +265,9 @@ byId('account-signout').addEventListener('click',()=>run(async()=>{
 document.addEventListener('plumbing-request-sent',event=>{
   const serviceType=event.detail?.serviceType;
   if (!knownServices.has(serviceType)) return;
-  pending.push({id:crypto.randomUUID(),serviceType});
+  const record=blankRecord('inquiry',serviceType);
+  for(const [key,max] of Object.entries({name:120,phone:40,email:254,location:100,address:200,message:2500})) record[key]=String(event.detail[key]||'').slice(0,max);
+  pending.push({id:crypto.randomUUID(),...record});
   const u=user();
   if (u) {
     savePending(u).catch(()=>{
@@ -249,6 +280,34 @@ document.addEventListener('plumbing-request-sent',event=>{
 });
 onAuthStateChanged(auth,u=>{
   renderAccount(u && !u.isAnonymous ? u : null);
+  if(location.hash==='#account'&&dialog.hidden)openAccount();
+  if(u&&!u.isAnonymous&&u.emailVerified&&dialog.hidden)loadSettings(u);
 });
 
+const settingsForm=byId('settings-form'), settingsStatus=byId('settings-status');
+const settingsRef=u=>doc(db,'users',u.uid,'settings','contact');
+async function loadSettings(u){
+  if(!u?.emailVerified)return;const token=++settingsRun;
+  try{const snap=await getDoc(settingsRef(u));if(token!==settingsRun||user()?.uid!==u.uid)return;
+    const values=snap.data()||{};for(const key of ['name','phone','location','address']){
+      settingsForm.elements[key].value=values[key]||'';
+      const target=byId('contact-form').elements[key];if(target&&!target.value)target.value=values[key]||'';
+    }
+    const email=byId('contact-form').elements.email;if(!email.value)email.value=u.email||'';
+  }catch{settingsStatus.textContent='Saved details could not be loaded.';}
+}
+settingsForm.addEventListener('submit',e=>{e.preventDefault();const u=user();if(!u?.emailVerified)return;
+  run(async()=>{const data={};for(const key of ['name','phone','location','address'])data[key]=settingsForm.elements[key].value.trim();await setDoc(settingsRef(u),data);settingsStatus.textContent='Contact details saved.';await loadSettings(u);});
+});
+byId('clear-settings').addEventListener('click',()=>run(async()=>{const u=user();if(!u?.emailVerified)return;await deleteDoc(settingsRef(u));settingsForm.reset();settingsStatus.textContent='Saved contact details cleared.';}));
+byId('account-review').addEventListener('click',()=>{closeAccount('#reviews');byId('reviews').scrollIntoView();byId('review-write').click();});
+byId('account-password-reset').addEventListener('click',()=>run(async()=>{const u=user();if(!u?.email)return;await sendPasswordResetEmail(auth,u.email);tell('Password reset requested. Check your email.','success');}));
+let lastCall=0;
+document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.addEventListener('click',()=>{
+  if(Date.now()-lastCall<15000)return;lastCall=Date.now();
+  const call={id:crypto.randomUUID(),time:Date.now(),...blankRecord('call','Call link opened')};
+  pending=pending.filter(r=>r.kind!=='call');pending.push(call);
+  try{sessionStorage.setItem(callKey,JSON.stringify(call));}catch{}
+  const u=user();if(u)savePending(u).catch(()=>{}); 
+}));
 export { auth, db };

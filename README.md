@@ -1,26 +1,28 @@
 # Arnoldson Plumbing
 
-A mobile-friendly website for plumbing service and supply inquiries across Middle Tennessee.
+Public plumbing service and supply inquiry website for Middle Tennessee.
 
-**Live website:** https://arnoldson-plumbing.late-silence-2482.workers.dev/
+- Live: https://arnoldson-plumbing.late-silence-2482.workers.dev/
+- Phone: +1 (518) 318-2979
+- Business email: Arnoldsonplumbing@gmail.com
 
-**Telephone:** (518) 318-2979
+## Deployment
 
-## Deploying
+Cloudflare Workers deploys from GitHub with `npx wrangler deploy`; no frontend build required. The checked-in Wrangler configuration serves static assets and routes `/api/inquiry` to a Worker. Its SQLite Durable Object enforces one submission per network IP every 15 seconds. A shared IP shares the cooldown. The website also shows a countdown.
 
-This is a plain HTML, CSS and JavaScript website; there are no dependencies or build steps. Cloudflare Workers deploys the GitHub repository using `npx wrangler deploy` and a static asset directory of `.`.
+The Worker validates requests and forwards them to the existing Formspree form. The destination can be overridden with the Worker secret `FORMSPREE_ENDPOINT`. The old public Formspree URL remains directly reachable; to prevent bypass, rotate it and disable the old form after testing the replacement. Formspree's own spam controls still apply.
 
-## Online inquiries with Formspree
+## Accounts and reviews
 
-The site is configured to submit inquiries to the Arnoldson Plumbing Inquiries form at `https://formspree.io/f/mqpbnaae`. Notifications are configured to go to Arnoldsonplumbing@gmail.com.
+Firebase project `arnoldson-plumbing-964f2` uses email/password and Google sign-in; email verification is required to read private history, edit contact settings and post reviews. The published Firestore rules control access. Never store private service account credentials in this public repository.
 
-Manage submissions and notification settings in the [Formspree dashboard](https://formspree.io/forms/mqpbnaae/integration). A submission test should be verified in both the dashboard and receiving inbox after deployment.
+Customers can retain full submitted requests, view status and business replies, save contact details, and create or edit their own rating and review. Guests can opt into saving recent activity. Call link openings are not proof of completed calls. Guest request details remain in page memory until saved or dismissed. Guest call-link activity is session-scoped.
 
-The form ID is set in `contact.js`. No API keys, server, or database are required. The form requests a callback by email; it is not live chat.
+Business dashboard access requires verified Google sign-in with Arnoldsonplumbing@gmail.com. Administrators can update statuses, post in-account replies, and hide or restore reviews. Replies are not automatically emailed; Formspree delivers the initial inquiry. Public reviews have a limited display filter; raw public review documents are stored by Firebase, and the filter is not a comprehensive moderation system.
 
 ## Search visibility
 
-The homepage includes a descriptive title, meta description, canonical URL, Open Graph tags, organization structured data, robots.txt and sitemap.xml. Submit the sitemap in Google Search Console after verifying the property. If the site moves to a custom domain, update the canonical, Open Graph URLs, structured data, robots.txt and sitemap.xml.
+The homepage has a descriptive title, meta description, canonical URL, Open Graph tags, organization structured data, robots.txt and XML sitemap. Submit the sitemap in Google Search Console after verifying the property. Update all canonical URLs and sitemap entries if moving to a custom domain.
 
 ## Photography
 
@@ -33,10 +35,4 @@ Illustrative, licensed stock photos from Pexels, not photographs of Arnoldson Pl
 
 [Pexels license](https://www.pexels.com/license/).
 
-## Customer accounts
-
-Firebase Authentication uses the project `arnoldson-plumbing-964f2` and the Email/Password and Google providers. The public Firebase web SDK configuration is in `account.js`. Firestore security rules must restrict each user's request history to their own UID, require verified email for reads, and allow only creation of `serviceType` and server timestamp records. Never add a service account private key or server credential to this public repository.
-
-The website continues to send inquiries through Formspree. A guest can optionally create or sign in to an account after a successful submission; the service category is held in page memory until saved or dismissed. Signed-in requests save a minimal history record, not the original message, contact details, or a verified job status.
-
-Accounts are optional; an unavailable account SDK does not prevent the existing Formspree inquiry flow.
+Google sign-in logo: official Google Identity branding asset.

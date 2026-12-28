@@ -183,3 +183,18 @@ h2{font-size:clamp(1.7rem,3vw,2.15rem);color:var(--navy);line-height:1.2;letter-
 .policy h1{color:var(--navy)}
 .policy h2{margin-top:30px;font-size:1.35rem}
 @media(max-width:650px){.nav-inner{gap:16px}.section-heading{align-items:flex-start;flex-direction:column;gap:12px}.reviews-list,.admin-list{grid-template-columns:1fr}.reviews,.admin-panel{padding:35px 0}.review-editor{padding:16px}}
+
+/* Account pages share the site header, colors, type and form treatments. */
+.account-page{width:100%;max-height:none;overflow:visible;margin:0;border:0;box-shadow:none;background:var(--light);padding:46px 20px;min-height:55vh}
+.account-page .account-dialog-inner{background:#fff;border:1px solid var(--border);border-top:4px solid var(--navy);max-width:960px;margin:auto;padding:32px}
+.account-page #account-auth{max-width:460px;margin:auto}
+.account-page .account-dialog-head{border-bottom:1px solid var(--border);padding-bottom:16px}
+.account-page #auth-submit{background:var(--red);border-color:var(--red)}
+.account-page .google-btn img{object-fit:contain}
+.account-page #settings-panel{border-top:1px solid var(--border);margin-top:28px;padding-top:24px}
+.account-page #settings-panel .text-btn{margin-right:20px}
+.request-state{color:var(--navy);font-size:.85rem;font-weight:700}
+.request-history details{margin-top:8px}.request-history summary{cursor:pointer;color:var(--navy);font-weight:700}.request-history details p,.request-reply p{white-space:pre-wrap;overflow-wrap:anywhere}
+.request-reply{margin-top:8px;padding:12px;background:var(--light);border-left:3px solid #93b6ca}
+@media(max-width:600px){.account-page{padding:24px 14px}.account-page .account-dialog-inner{padding:20px}.account-dialog-head h2{font-size:1.5rem}}
+.sitemap-links{line-height:2.2;padding-left:20px;color:var(--navy)}

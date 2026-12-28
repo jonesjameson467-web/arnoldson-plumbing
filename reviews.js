@@ -1,4 +1,4 @@
-import { auth, db } from './account.js?v=2';
+import { auth, db } from './account.js?v=3';
 import { onIdTokenChanged } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
 import {
   collection, doc, getDoc, getDocs, setDoc, updateDoc, query, where, limit, serverTimestamp, collectionGroup

@@ -12,13 +12,13 @@
   <meta property="og:description" content="Plumbing service inquiries, repairs, parts and supply delivery in Middle Tennessee. Call (518) 318-2979.">
   <meta property="og:url" content="https://arnoldson-plumbing.late-silence-2482.workers.dev/">
   <meta property="og:image" content="https://arnoldson-plumbing.late-silence-2482.workers.dev/plumbing.jpg">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"Arnoldson Plumbing","url":"https://arnoldson-plumbing.late-silence-2482.workers.dev/","telephone":"+1-518-318-2979","areaServed":{"@type":"Place","name":"Middle Tennessee"},"description":"Plumbing service inquiries and plumbing supplies in Middle Tennessee."}
   </script>
-  <script src="contact.js?v=4" defer></script>
-  <script type="module" src="account.js?v=2"></script>
-  <script type="module" src="reviews.js?v=1"></script>
+  <script src="contact.js?v=5" defer></script>
+  <script type="module" src="account.js?v=3"></script>
+  <script type="module" src="reviews.js?v=2"></script>
 </head>
 <body>
   <header class="site-header">
@@ -49,6 +49,7 @@
             <a class="message-button" href="#request" data-online hidden>Chat Now</a>
           </div>
           <p class="call-note">Please leave a voicemail if we don't answer.</p>
+          <p class="call-note">Call-link activity can be saved to your account. <a href="privacy.html">Privacy policy</a>.</p>
         </div>
         <div class="hero-image">
           <img src="plumbing.jpg" alt="Hands working with threaded steel plumbing pipes" width="1500" height="1000" fetchpriority="high">
@@ -130,20 +131,21 @@
           <p>Send us a message with your contact details and plumbing needs. We'll get back to you as soon as we can.</p>
           <p class="availability">Messages are sent by email, not live chat. Please do not include sensitive personal or payment information.</p>
         </div>
-        <form id="contact-form" method="post">
+        <form id="contact-form" action="/api/inquiry" method="post">
           <div class="fields">
             <label>Name<input name="name" autocomplete="name" maxlength="120" required></label>
             <label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="40" required></label>
-            <label>Email (optional)<input name="email" type="email" autocomplete="email" maxlength="200"></label>
+            <label>Email (optional)<input name="email" type="email" autocomplete="email" maxlength="254"></label>
             <label>City or ZIP code<input name="location" autocomplete="address-level2" maxlength="100" required></label>
           </div>
+          <label>Service address (optional)<input name="address" autocomplete="street-address" maxlength="200"></label>
           <label>How can we help?<select name="service" required><option value="">Select a service</option><option>Leaks or pipe repairs</option><option>Drains and clogs</option><option>Toilets, faucets and fixtures</option><option>Water heaters</option><option>Parts and delivery</option><option>Other plumbing service</option></select></label>
           <label>Tell us about your plumbing needs<textarea name="message" rows="5" maxlength="2500" required></textarea></label>
           <input type="hidden" name="_subject" value="New Arnoldson Plumbing inquiry">
           <div class="honeypot" aria-hidden="true"><label>Leave blank<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
           <button type="submit" class="submit-button">Send message</button>
           <p id="form-status" role="status" aria-live="polite"></p>
-          <p class="form-note">By submitting, you agree that we may contact you about this request. Submissions are processed through Formspree. When signed in, we also save the service category and submission date in your private request history.</p>
+          <p class="form-note">By submitting, you agree that we may contact you about this request. Submissions are processed through Formspree. When signed in, your full request is saved in your private account. Call-link clicks can also be saved as activity, not as confirmed calls. <a href="privacy.html">Privacy policy</a>.</p>
           <div id="account-offer" class="account-offer" hidden>
             <h3>Keep track of your request</h3>
             <p>Create an account or sign in to save this request to your history. An account is optional; your original inquiry has already been sent.</p>
@@ -153,9 +155,9 @@
       </div>
     </section>
   </main>
-  <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-title">
+  <section id="account-dialog" class="account-dialog account-page" aria-labelledby="account-title" hidden>
     <div class="account-dialog-inner">
-      <div class="account-dialog-head"><h2 id="account-title">My Account</h2><button id="account-close" type="button" class="close-btn" aria-label="Close account window">×</button></div>
+      <div class="account-dialog-head"><h2 id="account-title">My Account</h2><button id="account-close" type="button" class="text-btn" aria-label="Back to website">Back to website</button></div>
       <div id="account-auth">
         <p id="account-intro">Sign in to see your private request history.</p>
         <form id="auth-form">
@@ -166,9 +168,9 @@
         </form>
         <button type="button" id="forgot-password" class="text-btn">Forgot password?</button>
         <div class="auth-divider"><span>or</span></div>
-        <button type="button" id="google-auth" class="secondary-btn google-btn"><span aria-hidden="true" class="google-letter">G</span> Continue with Google</button>
+        <button type="button" id="google-auth" class="secondary-btn google-btn"><img width="18" height="18" src="google-logo.png" alt=""> Continue with Google</button>
         <p class="account-mode"><span id="mode-prompt">New here?</span> <button type="button" id="auth-switch" class="text-btn">Create an account</button></p>
-        <p class="form-note">Account authentication is provided by Firebase. We save only the service category and date in request history, not your original message or payment details.</p>
+        <p class="form-note">Keep your service requests, contact details and reviews in one place. <a href="privacy.html">Privacy policy</a>.</p>
       </div>
       <div id="account-dashboard" hidden>
         <p class="account-identity" id="account-identity"></p>
@@ -178,20 +180,25 @@
           <div class="account-actions"><button type="button" id="verify-refresh" class="primary-btn">I've verified</button><button type="button" id="verify-resend" class="secondary-btn">Resend email</button></div>
         </div>
         <div id="save-pending" class="account-notice" hidden>
-          <p>Save the inquiry you sent during this visit to your account?</p>
-          <button type="button" id="save-request" class="primary-btn">Save request</button>
+          <p>Save your recent inquiries and call-link activity from this visit to your account?</p>
+          <button type="button" id="save-request" class="primary-btn">Save activity</button>
         </div>
         <div id="history-panel" hidden>
           <h3>My requests</h3>
-          <p class="form-note">A history of requests submitted through this website. This does not confirm a scheduled appointment or service status.</p>
+          <p class="form-note">See your submitted details, business replies and status updates. A call-link click does not confirm a completed call. Check your email for responses too.</p>
           <ul id="request-history" class="request-history"></ul>
           <button type="button" id="history-refresh" class="text-btn">Refresh history</button>
+        </div>
+        <div id="settings-panel" hidden><h3>Account settings</h3>
+          <form id="settings-form"><div class="fields"><label>Full name<input name="name" autocomplete="name" maxlength="120"></label><label>Phone number<input name="phone" autocomplete="tel" maxlength="40"></label><label>City or ZIP code<input name="location" maxlength="100"></label><label>Service address<input name="address" autocomplete="street-address" maxlength="200"></label></div><p class="form-note">Saved contact details can prefill your next request. Your sign-in email is shown above.</p><div class="account-actions"><button type="submit" class="primary-btn">Save contact details</button><button type="button" class="secondary-btn" id="clear-settings">Clear saved details</button></div><p id="settings-status" role="status"></p></form>
+          <button type="button" class="text-btn" id="account-review">Write or edit my review</button>
+          <button type="button" class="text-btn" id="account-password-reset">Send password reset email</button>
         </div>
         <div class="account-actions"><button type="button" id="new-request" class="primary-btn">New plumbing request</button><button type="button" id="account-signout" class="secondary-btn">Sign out</button></div>
       </div>
       <p id="account-status" role="status" aria-live="polite"></p>
     </div>
-  </dialog>
+  </section>
   <section id="admin-panel" class="admin-panel" hidden>
     <div class="container"><div class="section-heading"><div><h2>Business dashboard</h2><p>Manage customer reviews and request statuses.</p></div><button type="button" class="secondary-btn" id="admin-close">Close dashboard</button></div>
     <h3>Customer reviews</h3><p class="form-note" id="admin-reviews-state" role="status"></p><div id="admin-reviews" class="admin-list"></div>
@@ -202,7 +209,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <strong>Arnoldson Plumbing</strong>
-      <span>Middle Tennessee · Plumbing service &amp; supply inquiries</span><a href="privacy.html">Privacy policy</a>
+      <span>Middle Tennessee · Plumbing service &amp; supply inquiries</span><a href="privacy.html">Privacy policy</a> <a href="sitemap.html">Sitemap</a>
     </div>
   </footer>
 </body>
