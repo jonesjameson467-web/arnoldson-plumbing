@@ -71,3 +71,41 @@ h2{font-size:clamp(1.7rem,3vw,2.15rem);color:var(--navy);line-height:1.2;letter-
   .footer-inner{align-items:flex-start;flex-direction:column;gap:5px}
 }
 @media(max-width:345px){.wordmark-name{font-size:1.45rem}.header-contact a{font-size:.92rem}}
+
+/* Service photography and inquiry form */
+[hidden]{display:none!important}
+.hero-actions{display:flex;align-items:stretch;flex-wrap:wrap;gap:12px;margin-top:27px}
+.hero-actions .call-button{margin-top:0}
+.message-button{display:flex;align-items:center;justify-content:center;border:1px solid #c2d5df;color:#fff;font-weight:700;text-decoration:none;padding:14px 20px}
+.message-button:hover{background:#ffffff18}
+.services h2{margin-bottom:10px}
+.section-intro{color:#43525e;line-height:1.6;margin-bottom:28px}
+.service{padding:0;border:1px solid var(--border);background:#fff}
+.service img{display:block;width:100%;height:210px;object-fit:cover}
+.service-copy{padding:20px 20px 22px;border-top:3px solid #93b6ca}
+.service-area{border-top:1px solid var(--border);padding:35px 0}
+.area-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}
+.area-inner h2{margin-bottom:10px}
+.area-inner p,.form-inner p{color:#43525e;line-height:1.65;max-width:660px}
+.area-call{white-space:nowrap;color:var(--navy);font-weight:700;text-underline-offset:4px}
+.contact-number a.contact-online{font-size:1rem;text-decoration:underline;text-underline-offset:4px}
+.request{padding:50px 0;scroll-margin-top:15px}
+.form-inner{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:start}
+.form-inner h2{margin-bottom:14px}
+.form-inner .availability{font-size:.88rem;margin-top:14px}
+#contact-form{display:grid;gap:16px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#contact-form label{display:grid;gap:7px;color:var(--navy);font-size:.9rem;font-weight:700}
+#contact-form input,#contact-form textarea,#contact-form select{font:inherit;color:#25313a;font-weight:400;width:100%;min-width:0;padding:12px;border:1px solid #a5b6c1;border-radius:0;background:#fff}
+#contact-form textarea{resize:vertical}
+#contact-form :focus-visible{outline:3px solid #e99b28;outline-offset:2px}
+.submit-button{background:var(--red);border:1px solid #a62622;color:white;padding:14px 22px;font:inherit;font-weight:700;cursor:pointer;justify-self:start}
+.submit-button:hover{background:#9c1e1a}
+.submit-button:disabled{opacity:.65;cursor:wait}
+#form-status:empty{display:none}
+#form-status[data-state="success"]{color:#17633e}
+#form-status[data-state="error"]{color:#a62622}
+.form-note{font-size:.8rem}
+.honeypot{display:none}
+@media(max-width:800px){.service img{height:165px}.service-copy{padding:15px}.form-inner{gap:25px}}
+@media(max-width:600px){.hero-actions{width:100%}.message-button{width:100%;max-width:365px}.service img{height:210px}.area-inner,.form-inner{display:grid;grid-template-columns:1fr;gap:18px}.fields{grid-template-columns:1fr}.request{padding:35px 0}}

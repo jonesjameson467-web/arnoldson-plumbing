@@ -4,9 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#103956">
-  <meta name="description" content="Call Arnoldson Plumbing at (931) 219-7488 for plumbing supply and service inquiries. Delivery is subject to supplier availability in your area.">
-  <title>Arnoldson Plumbing | Plumbing Supplies &amp; Service Inquiries</title>
+  <title>Plumbing Services in Middle Tennessee | Arnoldson Plumbing</title>
+  <meta name="description" content="Contact Arnoldson Plumbing for plumbing repairs, clogged drains, leaks, water heaters, fixtures and plumbing supplies in Middle Tennessee. Call (931) 219-7488 for a callback.">
+  <link rel="canonical" href="https://arnoldson-plumbing.late-silence-2482.workers.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Arnoldson Plumbing | Middle Tennessee">
+  <meta property="og:description" content="Plumbing service inquiries, repairs, parts and supply delivery in Middle Tennessee. Call (931) 219-7488.">
+  <meta property="og:url" content="https://arnoldson-plumbing.late-silence-2482.workers.dev/">
+  <meta property="og:image" content="https://arnoldson-plumbing.late-silence-2482.workers.dev/plumbing.jpg">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"Arnoldson Plumbing","url":"https://arnoldson-plumbing.late-silence-2482.workers.dev/","telephone":"+1-931-219-7488","areaServed":{"@type":"Place","name":"Middle Tennessee"},"description":"Plumbing service inquiries and plumbing supplies in Middle Tennessee."}
+  </script>
+  <script src="contact.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -25,12 +35,15 @@
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <h1>Plumbing supplies<br class="desktop-break"> &amp; service inquiries</h1>
-          <p>Looking for a plumbing part, fixture or service? Give Arnoldson Plumbing a call and leave a message. We'll get back to you to discuss what you need.</p>
-          <a class="call-button" href="tel:+19312197488">
-            <span>Call Now</span>
-            <strong>(931) 219-7488</strong>
-          </a>
+          <h1>Plumbing services in Middle Tennessee</h1>
+          <p>From leaking pipes and clogged drains to new fixtures and plumbing supplies, tell us what you need. We'll get back to you to discuss the next steps.</p>
+          <div class="hero-actions">
+            <a class="call-button" href="tel:+19312197488">
+              <span>Call Now</span>
+              <strong>(931) 219-7488</strong>
+            </a>
+            <a class="message-button" href="#request" data-online hidden>Chat Now</a>
+          </div>
           <p class="call-note">Please leave a voicemail if we don't answer.</p>
         </div>
         <div class="hero-image">
@@ -38,43 +51,79 @@
         </div>
       </div>
     </section>
-    <section class="services">
+    <section class="services" id="services">
       <div class="container">
-        <h2>How can we help?</h2>
+        <h2>Our plumbing services</h2>
+        <p class="section-intro">Get in touch about common household plumbing problems, replacements and supplies.</p>
         <div class="service-list">
-          <div class="service">
-            <h3>Parts &amp; supplies</h3>
-            <p>Let us know if you're looking for pipes, fittings, valves, faucets or other plumbing materials.</p>
-          </div>
-          <div class="service">
-            <h3>Plumbing service inquiries</h3>
-            <p>Describe the plumbing work you need when you leave your voicemail. We'll discuss available options when we call back.</p>
-          </div>
-          <div class="service">
-            <h3>Delivery</h3>
-            <p>If we can locate a supplier near you, we can arrange delivery. Availability and delivery costs will be confirmed first.</p>
-          </div>
+          <article class="service">
+            <img src="repair.jpg" alt="Plumber using a wrench to work on a pipe connection" loading="lazy" decoding="async">
+            <div class="service-copy"><h3>Plumbing repairs &amp; drains</h3>
+            <p>Contact us about leaking pipes, dripping faucets, clogged sinks, slow drains, running toilets and other everyday plumbing problems.</p></div>
+          </article>
+          <article class="service">
+            <img src="heating.jpg" alt="Technician working on a heating system" loading="lazy" decoding="async">
+            <div class="service-copy"><h3>Water heaters &amp; fixtures</h3>
+            <p>Need help with a water heater, toilet, shower or faucet? Tell us what needs attention, whether it's a repair or replacement.</p></div>
+          </article>
+          <article class="service">
+            <img src="fittings.jpg" alt="Copper pipe fittings laid out together" loading="lazy" decoding="async">
+            <div class="service-copy"><h3>Plumbing parts &amp; delivery</h3>
+            <p>Ask about pipes, fittings, valves and other materials. If we find a supplier in your area, we can discuss arranging delivery and confirm the cost first.</p></div>
+          </article>
         </div>
+      </div>
+    </section>
+    <section class="service-area">
+      <div class="container area-inner">
+        <div><h2>Serving Middle Tennessee</h2>
+          <p>Tell us your city or ZIP code when you call. We'll discuss your plumbing needs and confirm service or supplier availability in your area before making arrangements.</p></div>
+        <a class="area-call" href="tel:+19312197488">Call (931) 219-7488</a>
       </div>
     </section>
     <section class="contact">
       <div class="container contact-inner">
         <div>
           <h2>Leave us a message</h2>
-          <p>Include your name, callback number, city or ZIP code, and a brief description of what you need.</p>
-          <p class="availability">We will return your call. Delivery is subject to local supplier availability.</p>
+          <p>Include your name, callback number, city or ZIP code, and a brief description of what you need. We'll return your call to discuss the details.</p>
+          <p class="availability">Delivery is subject to local supplier availability. This is not an emergency dispatch service.</p>
         </div>
         <div class="contact-number">
           <span>Contact Arnoldson Plumbing</span>
           <a href="tel:+19312197488">(931) 219-7488</a>
+          <a class="contact-online" href="#request" data-online hidden>Send a message online</a>
         </div>
+      </div>
+    </section>
+    <section class="request" id="request" data-online hidden>
+      <div class="container form-inner">
+        <div>
+          <h2>Tell us how we can help</h2>
+          <p>Send us a message with your contact details and plumbing needs. We'll get back to you as soon as we can.</p>
+          <p class="availability">Messages are sent by email, not live chat. Please do not include sensitive personal or payment information.</p>
+        </div>
+        <form id="contact-form" method="post">
+          <div class="fields">
+            <label>Name<input name="name" autocomplete="name" maxlength="120" required></label>
+            <label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="40" required></label>
+            <label>Email (optional)<input name="email" type="email" autocomplete="email" maxlength="200"></label>
+            <label>City or ZIP code<input name="location" autocomplete="address-level2" maxlength="100" required></label>
+          </div>
+          <label>How can we help?<select name="service" required><option value="">Select a service</option><option>Leaks or pipe repairs</option><option>Drains and clogs</option><option>Toilets, faucets and fixtures</option><option>Water heaters</option><option>Parts and delivery</option><option>Other plumbing service</option></select></label>
+          <label>Tell us about your plumbing needs<textarea name="message" rows="5" maxlength="2500" required></textarea></label>
+          <input type="hidden" name="_subject" value="New Arnoldson Plumbing inquiry">
+          <div class="honeypot" aria-hidden="true"><label>Leave blank<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+          <button type="submit" class="submit-button">Send message</button>
+          <p id="form-status" role="status" aria-live="polite"></p>
+          <p class="form-note">By submitting, you agree that we may contact you about this request. Submissions are processed through Formspree.</p>
+        </form>
       </div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
       <strong>Arnoldson Plumbing</strong>
-      <span>Voicemail-based inquiries · Not an emergency dispatch service.</span>
+      <span>Middle Tennessee · Plumbing service &amp; supply inquiries</span>
     </div>
   </footer>
 </body>

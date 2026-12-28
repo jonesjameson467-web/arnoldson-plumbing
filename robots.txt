@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arnoldson-plumbing.late-silence-2482.workers.dev/sitemap.xml
