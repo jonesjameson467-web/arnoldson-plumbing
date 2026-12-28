@@ -12,12 +12,11 @@ This is a plain HTML, CSS and JavaScript website; there are no dependencies or b
 
 ## Online inquiries with Formspree
 
-1. Create a Formspree form and verify the notification email, Arnoldsonplumbing@gmail.com.
-2. Copy the form ID from the endpoint (`https://formspree.io/f/FORM_ID`).
-3. In `contact.js`, replace the empty string in `const FORM_ID = '';` with the actual ID and commit the change.
-4. After deployment, submit a clearly labeled test inquiry and confirm receipt in the Formspree dashboard and inbox.
+The site is configured to submit inquiries to the Arnoldson Plumbing Inquiries form at `https://formspree.io/f/mqpbnaae`. Notifications are configured to go to Arnoldsonplumbing@gmail.com.
 
-Until a form ID is configured, the online inquiry form and its links are hidden. The telephone link always works independently. The form is an email-based callback request, not live chat. No API keys, server or database are required.
+Manage submissions and notification settings in the [Formspree dashboard](https://formspree.io/forms/mqpbnaae/integration). A submission test should be verified in both the dashboard and receiving inbox after deployment.
+
+The form ID is set in `contact.js`. No API keys, server, or database are required. The form requests a callback by email; it is not live chat.
 
 ## Search visibility
 

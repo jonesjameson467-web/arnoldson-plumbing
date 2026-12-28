@@ -109,3 +109,7 @@ h2{font-size:clamp(1.7rem,3vw,2.15rem);color:var(--navy);line-height:1.2;letter-
 .honeypot{display:none}
 @media(max-width:800px){.service img{height:165px}.service-copy{padding:15px}.form-inner{gap:25px}}
 @media(max-width:600px){.hero-actions{width:100%}.message-button{width:100%;max-width:365px}.service img{height:210px}.area-inner,.form-inner{display:grid;grid-template-columns:1fr;gap:18px}.fields{grid-template-columns:1fr}.request{padding:35px 0}}
+
+.service-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hero{overflow:hidden}
+@media(max-width:600px){.service-list{grid-template-columns:minmax(0,1fr)}}
