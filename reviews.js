@@ -55,39 +55,88 @@ async function loadPublic(){
     $('reviews-state').textContent=records.length?'':'No customer reviews yet. Be the first to share your experience.';
   }catch{$('reviews-state').textContent='Reviews are temporarily unavailable.';}
 }
-async function openEditor(){
-  const u=auth.currentUser;
-  if(!isVerified(u)){$('account-open').click();return;}
-  const form=$('review-form');form.reset();$('review-status').textContent='Loading your review…';
+const reviewForm=$('review-form'), submitReview=$('review-submit');
+let pendingReview=false, editorOwner=null, editorRun=0, savingReview=false;
+function setReviewButton(){
+  submitReview.textContent=isVerified(auth.currentUser)?'Post review':'Continue to sign in';
+}
+function closeEditor(){
+  editorRun++;pendingReview=false;editorOwner=null;reviewForm.reset();
+  $('review-editor').hidden=true;$('review-status').textContent='';
+  submitReview.disabled=false;
+}
+async function openEditor(preserveDraft=false){
+  const u=auth.currentUser, verified=isVerified(u), run=++editorRun;
+  if(!preserveDraft){reviewForm.reset();$('review-status').textContent='';}
+  editorOwner=verified?u.uid:null;
   $('review-editor').hidden=false;
+  $('review-title').textContent='Write a review';
+  setReviewButton();
+  $('review-editor').scrollIntoView({behavior:'smooth',block:'start'});
+  if(!verified){
+    submitReview.disabled=false;
+    $('review-status').textContent='You can write your review now. Sign in or create an account when you’re ready to post.';
+    return;
+  }
+  submitReview.disabled=true;
+  $('review-status').textContent='Loading your review…';
   try{
     const snap=await getDoc(doc(db,'reviews',u.uid));
-    if(auth.currentUser?.uid!==u.uid){$('review-editor').hidden=true;return;}
-    $('review-title').textContent=snap.exists()?'Edit your review':'Write your review';
+    if(run!==editorRun||auth.currentUser?.uid!==u.uid)return;
     if(snap.exists()){
       const d=snap.data();
-      form.elements.displayName.value=d.displayName;
-      form.elements.rating.value=String(d.rating);
-      form.elements.comment.value=d.comment;
-      $('review-status').textContent=d.visible?'':'This review is currently hidden by moderation.';
-    }else{$('review-status').textContent='';}
-    $('review-editor').scrollIntoView({behavior:'smooth',block:'start'});
-  }catch{$('review-status').textContent='Could not load the review. Try again.';}
+      $('review-title').textContent='Edit your review';
+      if(!preserveDraft){
+        reviewForm.elements.displayName.value=d.displayName;
+        reviewForm.elements.rating.value=String(d.rating);
+        reviewForm.elements.comment.value=d.comment;
+      }
+      $('review-status').textContent=preserveDraft?'You already have a review. Posting this draft will replace it.':d.visible?'':'This review is currently hidden by moderation.';
+      submitReview.textContent='Save changes';
+    }else{
+      if(!preserveDraft&&!reviewForm.elements.displayName.value)reviewForm.elements.displayName.value=(u.displayName||'').slice(0,60);
+      $('review-status').textContent=preserveDraft?'You’re signed in. Review your draft and post when ready.':'';
+    }
+    submitReview.disabled=false;
+  }catch{
+    if(run!==editorRun)return;
+    $('review-status').textContent='Could not load your previous review. Close and reopen the editor to try again.';
+  }
 }
-$('review-write').addEventListener('click',openEditor);
-$('review-cancel').addEventListener('click',()=>$('review-editor').hidden=true);
-$('review-form').addEventListener('submit',async e=>{
-  e.preventDefault();const u=auth.currentUser;if(!isVerified(u))return;
-  const form=e.currentTarget,btn=form.querySelector('[type="submit"]'),data=new FormData(form);
-  btn.disabled=true;
+$('review-write').addEventListener('click',()=>openEditor());
+$('review-cancel').addEventListener('click',closeEditor);
+$('account-close').addEventListener('click',()=>{
+  if(pendingReview&&!isVerified(auth.currentUser)){
+    pendingReview=false;
+    $('review-editor').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+});
+reviewForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(savingReview||submitReview.disabled)return;
+  const u=auth.currentUser,data=new FormData(reviewForm);
+  const displayName=String(data.get('displayName')).trim(),comment=String(data.get('comment')).trim(),rating=Number(data.get('rating'));
+  if(!displayName||!comment||!Number.isInteger(rating)||rating<1||rating>5){
+    $('review-status').textContent='Enter a name, rating and review.';return;
+  }
+  if(!isVerified(u)){
+    pendingReview=true;
+    $('account-open').click();
+    return;
+  }
+  savingReview=true;submitReview.disabled=true;
+  const run=editorRun;
   try{
     const ref=doc(db,'reviews',u.uid),snap=await getDoc(ref);
-    await setDoc(ref,{displayName:String(data.get('displayName')).trim(),rating:Number(data.get('rating')),comment:String(data.get('comment')).trim(),visible:snap.exists()?snap.data().visible:true,updatedAt:serverTimestamp()});
-    $('review-status').textContent='Your review has been saved.';
-    $('review-title').textContent='Edit your review';
+    if(auth.currentUser?.uid!==u.uid||run!==editorRun)return;
+    await setDoc(ref,{displayName,rating,comment,visible:snap.exists()?snap.data().visible:true,updatedAt:serverTimestamp()});
+    if(run===editorRun){
+      $('review-status').textContent='Thank you! Your review has been saved.';
+      $('review-title').textContent='Edit your review';submitReview.textContent='Save changes';
+    }
     await loadPublic();
-  }catch{$('review-status').textContent='Could not save your review. Check that your email is verified and try again.';}
-  finally{btn.disabled=false;}
+  }catch{if(run===editorRun)$('review-status').textContent='Could not save your review. Please try again.';}
+  finally{savingReview=false;if(run===editorRun)submitReview.disabled=false;}
 });
 function adminRequest(snapshot){
   const d=snapshot.data(), box=el('article',null,'admin-request'), title=el('h4',d.kind==='call'?'Call link opened':d.serviceType||'Plumbing inquiry');
@@ -134,8 +183,13 @@ $('admin-close').addEventListener('click',()=>{$('admin-panel').hidden=true;});
 $('admin-refresh').addEventListener('click',loadAdmin);
 onIdTokenChanged(auth,async u=>{
   $('review-write').hidden=false;
-  $('review-write').textContent=isVerified(u)?'Write or edit a review':'Sign in to review';
-  if(!isVerified(u))$('review-editor').hidden=true;
+  if(editorOwner&&(!isVerified(u)||editorOwner!==u.uid))closeEditor();
+  if(pendingReview&&isVerified(u)){
+    pendingReview=false;
+    $('account-close').click();
+    window.history.replaceState(null,'','#reviews');
+    await openEditor(true);
+  }else if(!editorOwner){setReviewButton();}
   canAdmin=false;adminVersion++;$('admin-open').hidden=true;$('admin-panel').hidden=true;
   $('admin-reviews').replaceChildren();$('admin-requests').replaceChildren();
   if(isVerified(u)){
@@ -148,3 +202,4 @@ onIdTokenChanged(auth,async u=>{
   }
 });
 loadPublic();
+
