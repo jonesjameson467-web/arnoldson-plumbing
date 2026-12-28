@@ -26,7 +26,7 @@ if (/^[a-z0-9]{6,32}$/i.test(FORM_ID) && form) {
       document.dispatchEvent(new CustomEvent('plumbing-request-sent', { detail: { serviceType: String(payload.get('service') || '') } }));
     } catch {
       status.dataset.state = 'error';
-      status.textContent = 'Your message could not be sent. Please try again or call (931) 219-7488.';
+      status.textContent = 'Your message could not be sent. Please try again or call (518) 318-2979.';
     } finally {
       submit.disabled = false;
     }

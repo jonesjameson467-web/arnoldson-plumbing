@@ -5,33 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#103956">
   <title>Plumbing Services in Middle Tennessee | Arnoldson Plumbing</title>
-  <meta name="description" content="Contact Arnoldson Plumbing for plumbing repairs, clogged drains, leaks, water heaters, fixtures and plumbing supplies in Middle Tennessee. Call (931) 219-7488 for a callback.">
+  <meta name="description" content="Contact Arnoldson Plumbing for plumbing repairs, clogged drains, leaks, water heaters, fixtures and plumbing supplies in Middle Tennessee. Call (518) 318-2979 for a callback.">
   <link rel="canonical" href="https://arnoldson-plumbing.late-silence-2482.workers.dev/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Arnoldson Plumbing | Middle Tennessee">
-  <meta property="og:description" content="Plumbing service inquiries, repairs, parts and supply delivery in Middle Tennessee. Call (931) 219-7488.">
+  <meta property="og:description" content="Plumbing service inquiries, repairs, parts and supply delivery in Middle Tennessee. Call (518) 318-2979.">
   <meta property="og:url" content="https://arnoldson-plumbing.late-silence-2482.workers.dev/">
   <meta property="og:image" content="https://arnoldson-plumbing.late-silence-2482.workers.dev/plumbing.jpg">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Organization","name":"Arnoldson Plumbing","url":"https://arnoldson-plumbing.late-silence-2482.workers.dev/","telephone":"+1-931-219-7488","areaServed":{"@type":"Place","name":"Middle Tennessee"},"description":"Plumbing service inquiries and plumbing supplies in Middle Tennessee."}
+  {"@context":"https://schema.org","@type":"Organization","name":"Arnoldson Plumbing","url":"https://arnoldson-plumbing.late-silence-2482.workers.dev/","telephone":"+1-518-318-2979","areaServed":{"@type":"Place","name":"Middle Tennessee"},"description":"Plumbing service inquiries and plumbing supplies in Middle Tennessee."}
   </script>
-  <script src="contact.js?v=3" defer></script>
-  <script type="module" src="account.js?v=1"></script>
+  <script src="contact.js?v=4" defer></script>
+  <script type="module" src="account.js?v=2"></script>
+  <script type="module" src="reviews.js?v=1"></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <div class="wordmark">
+      <a class="wordmark" href="./" aria-label="Arnoldson Plumbing home">
         <span class="wordmark-name">Arnoldson</span>
         <span class="wordmark-trade">PLUMBING</span>
-      </div>
+      </a>
       <div class="header-contact">
         <span>Call us today</span>
-        <a href="tel:+19312197488">(931) 219-7488</a>
+        <a href="tel:+15183182979">(518) 318-2979</a>
         <button type="button" class="account-link" id="account-open" hidden>My Account</button>
       </div>
     </div>
+    <nav class="site-nav" aria-label="Main navigation"><div class="container nav-inner"><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#request" data-online hidden>Request service</a><button type="button" id="admin-open" hidden>Manage requests &amp; reviews</button></div></nav>
   </header>
   <main>
     <section class="hero">
@@ -40,9 +42,9 @@
           <h1>Plumbing services in Middle Tennessee</h1>
           <p>From leaking pipes and clogged drains to new fixtures and plumbing supplies, tell us what you need. We'll get back to you to discuss the next steps.</p>
           <div class="hero-actions">
-            <a class="call-button" href="tel:+19312197488">
+            <a class="call-button" href="tel:+15183182979">
               <span>Call Now</span>
-              <strong>(931) 219-7488</strong>
+              <strong>(518) 318-2979</strong>
             </a>
             <a class="message-button" href="#request" data-online hidden>Chat Now</a>
           </div>
@@ -80,7 +82,31 @@
       <div class="container area-inner">
         <div><h2>Serving Middle Tennessee</h2>
           <p>Tell us your city or ZIP code when you call. We'll discuss your plumbing needs and confirm service or supplier availability in your area before making arrangements.</p></div>
-        <a class="area-call" href="tel:+19312197488">Call (931) 219-7488</a>
+        <a class="area-call" href="tel:+15183182979">Call (518) 318-2979</a>
+      </div>
+    </section>
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <div class="section-heading"><div><h2>Customer reviews</h2><p>Read experiences shared by Arnoldson Plumbing customers.</p></div><button type="button" id="review-write" class="primary-btn" hidden>Write a review</button></div>
+        <p class="form-note" id="reviews-state" role="status">Loading reviews…</p>
+        <div id="reviews-list" class="reviews-list"></div>
+        <div id="review-editor" class="review-editor" hidden>
+          <h3 id="review-title">Your review</h3>
+          <p>Share your own experience. Your display name, rating and review will be public. Do not include private information.</p>
+          <form id="review-form">
+            <label>Public display name<input name="displayName" maxlength="60" required></label>
+            <fieldset class="rating-field"><legend>Rating</legend><div class="rating-options">
+              <label><input type="radio" name="rating" value="1" required>1 ★</label>
+              <label><input type="radio" name="rating" value="2">2 ★</label>
+              <label><input type="radio" name="rating" value="3">3 ★</label>
+              <label><input type="radio" name="rating" value="4">4 ★</label>
+              <label><input type="radio" name="rating" value="5">5 ★</label>
+            </div></fieldset>
+            <label>Your experience<textarea name="comment" rows="5" maxlength="1500" required></textarea></label>
+            <div class="account-actions"><button type="submit" class="primary-btn">Save review</button><button type="button" id="review-cancel" class="secondary-btn">Cancel</button></div>
+            <p id="review-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </div>
     </section>
     <section class="contact">
@@ -92,7 +118,7 @@
         </div>
         <div class="contact-number">
           <span>Contact Arnoldson Plumbing</span>
-          <a href="tel:+19312197488">(931) 219-7488</a>
+          <a href="tel:+15183182979">(518) 318-2979</a>
           <a class="contact-online" href="#request" data-online hidden>Send a message online</a>
         </div>
       </div>
@@ -166,10 +192,17 @@
       <p id="account-status" role="status" aria-live="polite"></p>
     </div>
   </dialog>
+  <section id="admin-panel" class="admin-panel" hidden>
+    <div class="container"><div class="section-heading"><div><h2>Business dashboard</h2><p>Manage customer reviews and request statuses.</p></div><button type="button" class="secondary-btn" id="admin-close">Close dashboard</button></div>
+    <h3>Customer reviews</h3><p class="form-note" id="admin-reviews-state" role="status"></p><div id="admin-reviews" class="admin-list"></div>
+    <h3>Saved customer requests</h3><p class="form-note" id="admin-requests-state" role="status"></p><div id="admin-requests" class="admin-list"></div>
+    <button type="button" class="secondary-btn" id="admin-refresh">Refresh dashboard</button>
+    </div>
+  </section>
   <footer class="site-footer">
     <div class="container footer-inner">
       <strong>Arnoldson Plumbing</strong>
-      <span>Middle Tennessee · Plumbing service &amp; supply inquiries</span>
+      <span>Middle Tennessee · Plumbing service &amp; supply inquiries</span><a href="privacy.html">Privacy policy</a>
     </div>
   </footer>
 </body>

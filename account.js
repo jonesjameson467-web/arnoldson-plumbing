@@ -250,3 +250,5 @@ document.addEventListener('plumbing-request-sent',event=>{
 onAuthStateChanged(auth,u=>{
   renderAccount(u && !u.isAnonymous ? u : null);
 });
+
+export { auth, db };
