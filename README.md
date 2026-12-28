@@ -1,14 +1,14 @@
 # Arnoldson Plumbing
 
-[Middle Tennessee plumbing referrals](https://arnoldson-plumbing.late-silence-2482.workers.dev/) · **(518) 318-2979** · [Email the business](mailto:Arnoldsonplumbing@gmail.com)
+[Middle Tennessee plumbing help](https://arnoldson-plumbing.late-silence-2482.workers.dev/) · **(518) 318-2979** · [Email the business](mailto:Arnoldsonplumbing@gmail.com)
 
-A homeowner with a leaking sink can leave a voicemail or describe the problem online. A customer looking for a particular fitting can ask about sourcing and delivery. Both start with a conversation about the job, the location and what is available nearby. Arnoldson Plumbing is a referral service, not a plumbing contractor. Independent providers contract directly with customers and are responsible for their work, quotes and fulfillment.
+A homeowner with a leaking sink can leave a voicemail or describe the problem online. A customer looking for a particular fitting can ask about sourcing and delivery. Both start with a conversation about the job, the location and what is available nearby. Arnoldson Plumbing helps customers find local plumbing providers and suppliers. Independent providers confirm their services and quotes directly with customers.
 
 ![Illustrative plumbing photograph](plumbing.jpg)
 
 ## From inquiry to follow-up
 
-Referral inquiries cover leaks and pipe repairs, clogged drains, toilets, faucets, fixtures, water heaters and plumbing supplies. Delivery depends on finding an independent supplier in the customer’s area. The provider or supplier confirms the price and terms directly with the customer.
+Service inquiries cover leaks and pipe repairs, clogged drains, toilets, faucets, fixtures, water heaters and plumbing supplies. Delivery depends on finding an independent supplier in the customer’s area. The provider or supplier confirms the price and terms directly with the customer.
 
 Customers can request a callback without registering. The form asks for a name, phone number, locality, service category and description. Email and street address are optional. Submitting the form does not reserve an appointment or authorize a charge.
 
@@ -52,3 +52,4 @@ Illustrative, licensed stock photos from Pexels, not photographs of Arnoldson Pl
 [Pexels license](https://www.pexels.com/license/).
 
 Google sign-in logo: official Google Identity branding asset.
+
