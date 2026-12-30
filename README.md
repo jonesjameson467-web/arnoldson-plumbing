@@ -38,7 +38,7 @@ The form and account history are separate records. A request can reach Formspree
 
 ## Customer information
 
-[Privacy Policy](https://arnoldsonplumbing.pages.dev/privacy.html) · [Terms of Service](https://arnoldsonplumbing.pages.dev/terms-of-service.html) · [Terms of Use](https://arnoldsonplumbing.pages.dev/terms-of-use.html) · [Website directory](https://arnoldsonplumbing.pages.dev/sitemap.html)
+[Privacy Policy](https://arnoldsonplumbing.pages.dev/privacy.pdf) · [Terms of Service](https://arnoldsonplumbing.pages.dev/terms-of-service.pdf) · [Terms of Use](https://arnoldsonplumbing.pages.dev/terms-of-use.pdf) · [Website directory](https://arnoldsonplumbing.pages.dev/sitemap.html)
 
 ## Photography
 
