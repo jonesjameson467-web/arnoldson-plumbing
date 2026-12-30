@@ -1,6 +1,6 @@
 # Arnoldson Plumbing
 
-[Middle Tennessee plumbing help](https://arnoldson-plumbing.late-silence-2482.workers.dev/) · **(518) 318-2979** · [Email the business](mailto:Arnoldsonplumbing@gmail.com)
+[Middle Tennessee plumbing help](https://arnoldsonplumbing.pages.dev/) · **(518) 318-2979** · [Email the business](mailto:Arnoldsonplumbing@gmail.com)
 
 A homeowner with a leaking sink can leave a voicemail or describe the problem online. A customer looking for a particular fitting can ask about sourcing and delivery. Both start with a conversation about the job, the location and what is available nearby. Arnoldson Plumbing helps customers find local plumbing providers and suppliers. Independent providers confirm their services and quotes directly with customers.
 
@@ -38,7 +38,7 @@ The form and account history are separate records. A request can reach Formspree
 
 ## Customer information
 
-[Privacy Policy](https://arnoldson-plumbing.late-silence-2482.workers.dev/privacy.html) · [Terms of Service](https://arnoldson-plumbing.late-silence-2482.workers.dev/terms-of-service.html) · [Terms of Use](https://arnoldson-plumbing.late-silence-2482.workers.dev/terms-of-use.html) · [Website directory](https://arnoldson-plumbing.late-silence-2482.workers.dev/sitemap.html)
+[Privacy Policy](https://arnoldsonplumbing.pages.dev/privacy.html) · [Terms of Service](https://arnoldsonplumbing.pages.dev/terms-of-service.html) · [Terms of Use](https://arnoldsonplumbing.pages.dev/terms-of-use.html) · [Website directory](https://arnoldsonplumbing.pages.dev/sitemap.html)
 
 ## Photography
 
