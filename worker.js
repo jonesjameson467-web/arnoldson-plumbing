@@ -26,6 +26,16 @@ export class InquiryLimiter {
 export default {
   async fetch(request,env){
     const url=new URL(request.url);
+    // Send visitors from the legacy Workers site to the canonical Pages site.
+    // Keep the inquiry API and Google verification endpoint available.
+    if(url.hostname==='arnoldson-plumbing.late-silence-2482.workers.dev' &&
+       url.pathname!=='/api/inquiry' &&
+       url.pathname!=='/googledd0b18af6bf0b305.html'){
+      url.protocol='https:';
+      url.hostname='arnoldsonplumbing.pages.dev';
+      url.port='';
+      return Response.redirect(url.toString(),301);
+    }
     // Keep Google's required .html verification URL accessible without a redirect.
     if(url.pathname==='/googledd0b18af6bf0b305.html' && (request.method==='GET'||request.method==='HEAD')){
       const asset=new URL(request.url);asset.pathname='/googledd0b18af6bf0b305';
